@@ -33,18 +33,9 @@
     <div class="nav__inner">
       <a class="nav__brand" href="{{ '/' | relative_url }}">M<span>P</span></a>
       <nav class="nav__links" aria-label="Sections">
-        {%- if is_home %}
-        <a href="#about">About</a>
-        <a href="#publications">Publications</a>
-        <a href="#experience">Experience</a>
-        <a href="#teaching">Teaching</a>
-        <a href="#education">Education</a>
-        <a href="#projects">Projects</a>
-        {%- else %}
-        <a href="{{ '/#about' | relative_url }}">About</a>
-        <a href="{{ '/#publications' | relative_url }}">Publications</a>
-        <a href="{{ '/#projects' | relative_url }}">Projects</a>
-        {%- endif %}
+        {%- for item in site.data.navigation %}
+        <a href="{% if is_home %}#{{ item.id }}{% else %}{{ '/' | relative_url }}#{{ item.id }}{% endif %}">{{ item.label }}</a>
+        {%- endfor %}
       </nav>
       <div class="nav__actions">
         {%- if is_home %}

@@ -13,6 +13,7 @@ All text lives in Markdown and YAML; text fields accept Markdown (`*italic*`, `*
 |----------------------------------------|-----------------------------|
 | Tagline, research interests, About text | `index.md`                  |
 | Name, email, office, profile links     | `_data/profile.yml`         |
+| Navigation bar links                   | `_data/navigation.yml`      |
 | Publications                           | `_data/publications.yml`    |
 | Experience                             | `_data/experience.yml`      |
 | Teaching                               | `_data/teaching.yml`        |

@@ -1,0 +1,15 @@
+# Links in the top navigation bar, shown on every page.
+# `id` is the section id on the homepage (see _layouts/home.html).
+
+- label: About
+  id: about
+- label: Publications
+  id: publications
+- label: Experience
+  id: experience
+- label: Teaching
+  id: teaching
+- label: Education
+  id: education
+- label: Projects
+  id: projects
