@@ -9,8 +9,12 @@ office: Turing-229
 affiliation: "[PLS group](https://cs.au.dk/research/programming-languages-logic-and-software-security), Department of Computer Science, Aarhus University"
 
 # Buttons under the intro. Email is added automatically from `email` above.
-# icon: one of github, linkedin, pure, orcid, scholar, dblp, link
+# icon: one of cv, github, linkedin, pure, orcid, scholar, dblp, link
 links:
+  - label: CV
+    url: /cv.pdf
+    icon: cv
+    print: mattep1.github.io/cv.pdf
   - label: GitHub
     url: https://github.com/MatteP1
     icon: github

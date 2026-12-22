@@ -17,3 +17,5 @@ exclude:
   - README.md
   - TODO.md
   - game-of-life/gol/README.md
+  - flake.nix
+  - flake.lock

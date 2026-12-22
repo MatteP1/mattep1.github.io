@@ -38,9 +38,7 @@
         {%- endfor %}
       </nav>
       <div class="nav__actions">
-        {%- if is_home %}
-        <button class="icon-btn" id="print-btn" type="button" title="Save as PDF / print CV" aria-label="Save as PDF">{% include icon.html name='download' %}</button>
-        {%- endif %}
+        <a class="icon-btn" href="{{ '/cv.pdf' | relative_url }}" title="Download CV (PDF)" aria-label="Download CV (PDF)">{% include icon.html name='download' %}</a>
         <button class="icon-btn" id="theme-btn" type="button" title="Toggle theme" aria-label="Toggle dark mode">{% include icon.html name='sun' %}{% include icon.html name='moon' %}</button>
       </div>
     </div>

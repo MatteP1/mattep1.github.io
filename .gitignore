@@ -1,0 +1,16 @@
+# Nix / Jekyll build output
+result
+result-*
+_site/
+.jekyll-cache/
+.jekyll-metadata
+
+# LaTeX build files for the CV (the published PDF is /cv.pdf)
+_cv/*.aux
+_cv/*.log
+_cv/*.fls
+_cv/*.fdb_latexmk
+_cv/*.out
+_cv/*.xmpi
+_cv/cv.pdf
+_cv/creationdate.lua

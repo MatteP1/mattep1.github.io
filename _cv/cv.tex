@@ -1,0 +1,218 @@
+%% CV of Mathias Pedersen. Build with `nix run .#cv` from the repository root;
+%% the PDF is written to /cv.pdf in the website root.
+%% Based on AltaCV (altacv.cls), restyled to match mattep1.github.io.
+% Skip pdfx (loaded by altacv.cls): it only adds PDF/A metadata and does not work with LuaLaTeX.
+\expandafter\def\csname ver@pdfx.sty\endcsname{}
+\expandafter\def\csname opt@pdfx.sty\endcsname{a-1b}
+\documentclass[10pt,a4paper,ragged2e,withhyper]{altacv}
+
+\geometry{left=1.3cm,right=1.3cm,top=1.2cm,bottom=1.2cm,columnsep=0.9cm}
+\usepackage{paracol}
+\usepackage{hyperref}   % normally pulled in by pdfx
+
+%% ---------- Fonts (same families as the website, where available) ----------
+\setmainfont{Inter}[Scale=0.9]
+\newfontfamily\serif{Crimson Pro}[Scale=1.1]     % website uses Newsreader, which is not in TeX Live
+\setmonofont{JetBrains Mono}[Scale=0.85]
+
+%% ---------- Colours (tokens from assets/css/style.css) ----------
+\definecolor{Ink}{HTML}{17161A}
+\definecolor{Muted}{HTML}{5E5B66}
+\definecolor{Faint}{HTML}{8D8996}
+\definecolor{Border}{HTML}{E6E3DE}
+\definecolor{Accent}{HTML}{5B2BD6}
+\definecolor{AccentSoft}{HTML}{EFE9FF}
+\definecolor{AccentText}{HTML}{4A1FBF}
+\colorlet{name}{Ink}
+\colorlet{tagline}{AccentText}
+\colorlet{heading}{Muted}
+\colorlet{headingrule}{Border}
+\colorlet{accent}{AccentText}
+\colorlet{emphasis}{Ink}
+\colorlet{body}{Muted}
+\hypersetup{colorlinks, urlcolor=AccentText, linkcolor=AccentText}
+
+\renewcommand{\cvItemMarker}{{\color{Accent}\scriptsize\textbullet}}
+\renewcommand{\cvRatingMarker}{\faCircle}
+\renewcommand{\personalinfofont}{\small}
+\hyphenpenalty=8000          % avoid hyphenation in the narrow columns
+\exhyphenpenalty=8000
+
+\makeatletter
+%% ---------- Header: serif name, no upper-casing, mono eyebrow ----------
+\renewcommand{\makecvheader}{%
+  \begingroup
+    \begin{minipage}{\dimexpr\linewidth-3cm}%
+    \raggedright
+    {\ttfamily\small\color{AccentText}\addfontfeature{LetterSpace=8}\MakeUppercase{\@tagline}\par}
+    \smallskip
+    {\serif\fontsize{30}{32}\selectfont\color{name}\@name\par}
+    \medskip
+    {\personalinfofont\color{body}\@personalinfo\par}
+    \end{minipage}\hfill
+    \begin{minipage}{2.6cm}
+      \includegraphics[width=2.6cm]{../assets/img/profile.jpg}
+    \end{minipage}\par
+  \endgroup\medskip
+}
+
+%% ---------- Section titles: "01  EDUCATION", like the website ----------
+\newcounter{cvsec}
+\globalcounter{cvsec}        % paracol keeps counters per column unless told otherwise
+\renewcommand{\cvsection}[1]{%
+  \nointerlineskip\bigskip
+  \stepcounter{cvsec}%
+  {\ttfamily\small\color{AccentText}\two@digits{\value{cvsec}}}\enspace
+  {\small\bfseries\color{heading}\addfontfeature{LetterSpace=10}\MakeUppercase{#1}}\par\vspace{0.3ex}
+  {\color{headingrule}\rule{\linewidth}{0.6pt}\par}\smallskip
+}
+
+%% ---------- Entries: \cvevent{title}{organisation}{date}{details} ----------
+\newcommand{\cvdate}[1]{{\ttfamily\footnotesize\color{Faint}#1}}
+\renewcommand{\cvevent}[4]{%
+  \begingroup
+  {\bfseries\color{emphasis}#1}\hfill\mbox{\cvdate{#3}}\par
+  \ifstrequal{#2}{}{}{{\small\color{body}#2}\par}
+  \ifstrequal{#4}{}{}{\vspace{0.2ex}{\small\color{body}#4}\par}
+  \endgroup\smallskip
+}
+%% One-line entry: \cvline{text}{date}
+\newcommand{\cvline}[2]{{\small\color{emphasis}#1}\hfill\mbox{\cvdate{#2}}\par\vspace{0.4ex}}
+\newcommand{\dash}{\,\textendash\,}
+
+%% ---------- Publications: \cvpub{venue}{year}{title}{authors}{citation and links} ----------
+\newcommand{\badge}[1]{%
+  \tikz[baseline]\node[anchor=base,fill=AccentSoft,rounded corners=2pt,inner xsep=0.6ex,inner ysep=0.45ex,text height=1.4ex,text depth=.2ex]{\ttfamily\footnotesize\color{AccentText}#1};}
+\newcommand{\me}[1]{\textbf{\color{Ink}#1}}
+\newcommand{\cvpub}[5]{%
+  \begingroup
+  \badge{#1}\enspace\cvdate{#2}\par\vspace{0.3ex}
+  {\serif\large\color{Ink}\hyphenpenalty=10000 #3\par}\vspace{0.2ex}
+  {\small\color{body}#4\par}
+  {\small\color{Faint}#5\par}
+  \endgroup\medskip
+}
+
+%% ---------- Tags: soft purple pills like the website ----------
+\renewcommand{\cvtag}[1]{%
+  \tikz[baseline]\node[anchor=base,fill=AccentSoft,rounded corners=6pt,inner xsep=0.9ex,inner ysep=0.55ex,text height=1.5ex,text depth=.25ex]{\small\color{AccentText}#1};}
+\makeatother
+
+\AtBeginEnvironment{itemize}{\small\setlist{leftmargin=1.1em,itemsep=1pt,topsep=1pt}}
+
+\begin{document}
+\name{Mathias Pedersen}
+\tagline{PhD Student · Computer Science}
+\personalinfo{%
+  \email{mp@cs.au.dk}
+  \homepage{mattep1.github.io}
+  \orcid{0009-0004-4742-3868}
+  \github{MatteP1}
+  \linkedin{mathiaspedersen1999}
+  \location{Turing-229, Department of Computer Science, Aarhus University, Denmark}
+}
+
+\makecvheader
+
+\columnratio{0.61}
+\begin{paracol}{2}
+
+%% =============================== LEFT COLUMN ===============================
+
+\cvsection{Education}
+
+\cvevent{Ph.D.\ in Computer Science}{Aarhus University · PLS group}{2025\dash Present}
+  {Advisor: Lars Birkedal.}
+
+\cvevent{M.Sc.\ in Computer Science}{Aarhus University}{2022\dash 2024}
+  {Thesis: \href{https://github.com/MatteP1/thesis}{\textit{Verification of the Blocking and Non-Blocking Michael-Scott Queue Algorithms}}. Advisor: Amin Timany.}
+
+\cvevent{B.Sc.\ in Computer Science}{Aarhus University}{2018\dash 2022}
+  {Project: \href{https://github.com/MatteP1/Relational-Reasoning}{\textit{Relational Reasoning}}. Advisor: Amin Timany.}
+
+\cvsection{Publications}
+
+\cvpub{POPL}{2027}{Type-Directed Specification of ABIs for WebAssembly}
+  {Brianna Marshall, Ryan Doenges, \me{Mathias Pedersen}, Elan Semenova, Owen Duckham, Lars Birkedal, Amal Ahmed}
+  {\textit{Proc.\ ACM Program.\ Lang.}\ 11, POPL, Article 86 (January 2027) · \href{https://cs.au.dk/~birke/papers/2027-popl-type-directed-spec-of-abis-for-wasm.pdf}{PDF}}
+
+\cvpub{PLDI}{2026}{Iris-WasmFX: Modular Reasoning for Wasm Stack Switching}
+  {Maxime Legoupil, \me{Mathias Pedersen}, Lars Birkedal, Sam Lindley, Jean Pichon-Pharabod}
+  {\textit{Proc.\ ACM Program.\ Lang.}\ 10, PLDI, pp.\ 604\textendash628 (June 2026) · \href{https://doi.org/10.1145/3808271}{DOI}}
+
+\cvsection{Research Experience}
+
+\cvevent{PhD Student}{PLS group, Aarhus University}{Sep 2025\dash Present}{}
+\begin{itemize}
+  \item \textbf{RichWasm} (with Amal Ahmed's group): proved compatibility lemmas for the logical relation used to verify compilation from RichWasm to WebAssembly, uncovering several compiler bugs.
+  \item \textbf{Iris-WasmFX}: contributed to the design of the program logic, developed a case study on generators, and co-wrote the paper.
+  \item \textbf{Ongoing}, with Brianna Marshall: adapting adjoint separation logic to Iris to simplify reasoning about WebAssembly frame locals.
+\end{itemize}
+\smallskip
+
+\cvevent{Research Programmer}{Aarhus University}{Jul\dash Sep 2024}
+  {Co-developed an interactive tutorial for the Iris program logic in Rocq (\href{https://github.com/logsem/iris-tutorial}{logsem/iris-tutorial}).}
+
+\cvsection{Teaching}
+
+\cvevent{Head TA, Introduction to Programming}{Aarhus University · Lecturer: Magnus Madsen}{Autumn 2026}
+  {Created interactive, gamified activities based on the course material.}
+
+\cvevent{TA, Language-Based Security}{Aarhus University · Lecturer: Aslan Askarov}{Spring 2026}{}
+
+%% =============================== RIGHT COLUMN ===============================
+\switchcolumn
+
+\cvsection{Research Interests}
+
+\cvtag{Program Logics}
+\cvtag{Separation Logic}
+\cvtag{Iris}
+\cvtag{WebAssembly}
+\cvtag{Effect Handlers}
+\cvtag{Logical Relations}
+\cvtag{Proof Assistants}\par
+
+\cvsection{Schools \& Workshops}
+
+\cvline{Marktoberdorf Summer School}{Aug 2026}
+\cvline{Iris Workshop}{Jun 2026}
+
+\cvsection{PhD Courses}
+
+\cvline{Category Theory {\color{Faint}(10 ECTS)}}{Spring 2026}
+\cvline{CS Science Teaching {\color{Faint}(2.5 ECTS)}}{Spring 2026}
+\cvline{Proof Automation {\color{Faint}(2.5 ECTS)}}{Fall 2025}
+
+\cvsection{Industry Experience}
+
+\cvevent{Software Developer}{\href{https://systematic.com/int/industries/library-learning/}{Systematic}, Aarhus}{Nov 2024\dash Aug 2025}
+  {Developed \textit{Cicero}, a library-management system: new features, and migration to Kubernetes with updated CI/CD pipelines.}
+
+\cvsection{Selected Projects}
+
+\cvevent{Solo: Differential Privacy in Haskell}{}{2023}
+  {Privacy budgets tracked in Haskell's type system (\href{https://github.com/wine99/solo}{wine99/solo}).}
+
+\cvevent{Confluence of SKI}{}{2022}
+  {Mechanised proof in Rocq that the SKI calculus is confluent.}
+
+\cvevent{Game of Life in hand-written Wasm}{}{2025}
+  {Playable at \href{https://mattep1.github.io/game-of-life/}{mattep1.github.io/game-of-life}.}
+
+\cvsection{Languages}
+
+{\small
+\cvskill{Danish}{5}
+\cvskill{English}{5}
+\cvskill{German}{3}
+\cvskill{Japanese}{2.5}
+\par}
+
+\cvsection{About Me}
+
+{\small\color{body}
+Learning is my passion. I spend a great part of my spare time learning new skills and improving my existing abilities, particularly in Mathematics and Computer Science and the interplay between them. I also enjoy language learning and sports; I am particularly fond of learning Japanese and going bouldering.\par}
+
+\end{paracol}
+\end{document}
