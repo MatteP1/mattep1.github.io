@@ -1,0 +1,3 @@
+[submodule "game-of-life/gol"]
+	path = game-of-life/gol
+	url = https://github.com/MatteP1/game-of-life-wasm.git

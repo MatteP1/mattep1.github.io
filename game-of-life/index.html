@@ -169,7 +169,7 @@
     try {
       // Fetch as bytes (instead of instantiateStreaming) so it also works with
       // servers that don't send the application/wasm content type.
-      const bytes = await (await fetch('gol.wasm')).arrayBuffer();
+      const bytes = await (await fetch('gol/gol.wasm')).arrayBuffer();
       ({ instance: { exports: wasm } } = await WebAssembly.instantiate(bytes, imports));
     } catch (e) {
       $('size').textContent = 'failed to load';
@@ -290,7 +290,7 @@
     $('source').addEventListener('toggle', async function () {
       if (!this.open || this.dataset.loaded) return;
       this.dataset.loaded = '1';
-      try { $('wat').textContent = await (await fetch('gol.wat')).text(); }
+      try { $('wat').textContent = await (await fetch('gol/gol.wat')).text(); }
       catch { $('wat').textContent = 'Could not load gol.wat.'; }
     });
   })();
