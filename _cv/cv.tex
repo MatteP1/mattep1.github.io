@@ -43,7 +43,7 @@
 %% ---------- Header: serif name, no upper-casing, mono eyebrow ----------
 \renewcommand{\makecvheader}{%
   \begingroup
-    \begin{minipage}{\dimexpr\linewidth-3cm}%
+    \begin{minipage}[c]{\dimexpr\linewidth-3.4cm}%
     \raggedright
     {\ttfamily\small\color{AccentText}\addfontfeature{LetterSpace=8}\MakeUppercase{\@tagline}\par}
     \smallskip
@@ -51,8 +51,15 @@
     \medskip
     {\personalinfofont\color{body}\@personalinfo\par}
     \end{minipage}\hfill
-    \begin{minipage}{2.6cm}
-      \includegraphics[width=2.6cm]{../assets/img/profile.jpg}
+    \begin{minipage}[c]{2.95cm}\raggedleft
+      % Rounded photo with an offset accent outline, like the website's hero photo
+      \begin{tikzpicture}
+        \draw[Accent!45, line width=0.6pt, rounded corners=7pt] (0.2,-0.2) rectangle ++(2.7,2.7);
+        \begin{scope}
+          \clip[rounded corners=7pt] (0,0) rectangle (2.7,2.7);
+          \node[anchor=south west, inner sep=0] at (0,0) {\includegraphics[width=2.7cm]{../assets/img/profile.jpg}};
+        \end{scope}
+      \end{tikzpicture}%
     \end{minipage}\par
   \endgroup\medskip
 }
@@ -256,7 +263,7 @@
 \cvsection{About Me}
 
 {\small\color{body}
-Learning is my passion. I spend a great part of my spare time learning new skills and improving my existing abilities. I am particularly keen on Mathematics and Computer Science, and the interplay between them. I also enjoy less theoretical topics such as language learning and sports. I am particularly fond of learning Japanese and going bouldering, but I also enjoy most other sports.\par}
+Curiosity drives much of what I do. I spend a great part of my spare time learning new skills and improving my existing abilities. I am particularly keen on Mathematics and Computer Science, and the interplay between them. I also enjoy less theoretical topics such as language learning and sports. I am particularly fond of learning Japanese and going bouldering, but I also enjoy most other sports.\par}
 
 \end{paracol}
 \end{document}

@@ -14,3 +14,4 @@ _cv/*.out
 _cv/*.xmpi
 _cv/cv.pdf
 _cv/creationdate.lua
+_cv/*.synctex.gz
