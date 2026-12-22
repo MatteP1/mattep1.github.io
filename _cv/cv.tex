@@ -9,6 +9,7 @@
 \geometry{left=1.3cm,right=1.3cm,top=1.2cm,bottom=1.2cm,columnsep=0.9cm}
 \usepackage{paracol}
 \usepackage{hyperref}   % normally pulled in by pdfx
+\usepackage{needspace}  % keep entries from splitting across pages
 
 %% ---------- Fonts (same families as the website, where available) ----------
 \setmainfont{Inter}[Scale=0.9]
@@ -58,11 +59,15 @@
 
 %% ---------- Section titles: "01  EDUCATION", like the website ----------
 \newcounter{cvsec}
+\newif\ifsidebar          % set at \switchcolumn below
 \globalcounter{cvsec}        % paracol keeps counters per column unless told otherwise
 \renewcommand{\cvsection}[1]{%
+  \needspace{6\baselineskip}%
   \nointerlineskip\bigskip
-  \stepcounter{cvsec}%
-  {\ttfamily\small\color{AccentText}\two@digits{\value{cvsec}}}\enspace
+  \ifsidebar\else % number main-column sections only; the sidebar stays unnumbered
+    \stepcounter{cvsec}%
+    {\ttfamily\small\color{AccentText}\two@digits{\value{cvsec}}}\enspace
+  \fi
   {\small\bfseries\color{heading}\addfontfeature{LetterSpace=10}\MakeUppercase{#1}}\par\vspace{0.3ex}
   {\color{headingrule}\rule{\linewidth}{0.6pt}\par}\smallskip
 }
@@ -70,6 +75,7 @@
 %% ---------- Entries: \cvevent{title}{organisation}{date}{details} ----------
 \newcommand{\cvdate}[1]{{\ttfamily\footnotesize\color{Faint}#1}}
 \renewcommand{\cvevent}[4]{%
+  \needspace{4\baselineskip}%
   \begingroup
   {\bfseries\color{emphasis}#1}\hfill\mbox{\cvdate{#3}}\par
   \ifstrequal{#2}{}{}{{\small\color{body}#2}\par}
@@ -96,6 +102,9 @@
 %% ---------- Tags: soft purple pills like the website ----------
 \renewcommand{\cvtag}[1]{%
   \tikz[baseline]\node[anchor=base,fill=AccentSoft,rounded corners=6pt,inner xsep=0.9ex,inner ysep=0.55ex,text height=1.5ex,text depth=.25ex]{\small\color{AccentText}#1};}
+%% Outlined pill for topics/courses (filled pills are research interests)
+\newcommand{\cvtopic}[1]{%
+  \tikz[baseline]\node[anchor=base,draw=Border,rounded corners=6pt,inner xsep=0.9ex,inner ysep=0.55ex,text height=1.5ex,text depth=.25ex]{\small\color{Muted}#1};}
 \makeatother
 
 \AtBeginEnvironment{itemize}{\small\setlist{leftmargin=1.1em,itemsep=1pt,topsep=1pt}}
@@ -114,10 +123,36 @@
 
 \makecvheader
 
-\columnratio{0.61}
+\columnratio{0.62}
 \begin{paracol}{2}
 
 %% =============================== LEFT COLUMN ===============================
+
+\cvsection{Current Position}
+
+\cvevent{PhD Student in Computer Science}{\href{https://cs.au.dk/research/programming-languages-logic-and-software-security}{PLS group}, Aarhus University · Advisor: Lars Birkedal}{Sep 2025\dash Present}{}
+\begin{itemize}
+  \item Research on program logics and mechanised semantics for WebAssembly, using Iris and Rocq.
+  \item \textbf{RichWasm} (with Amal Ahmed's group): proved compatibility lemmas for the logical relation used to verify compilation from RichWasm to WebAssembly, uncovering several compiler bugs.
+  \item \textbf{Iris-WasmFX}: contributed to the design of the program logic, developed a case study on generators, and co-wrote the paper.
+\end{itemize}
+
+\cvsection{Experience}
+
+\cvevent{Software Developer}{\href{https://systematic.com/int/industries/library-learning/}{Systematic} · Aarhus, Denmark}{Nov 2024\dash Aug 2025}{}
+\begin{itemize}
+  \item Worked on \textit{Cicero}, a leading software solution for library management.
+  \item Analysed and clarified customer requirements to ensure alignment with product goals.
+  \item Designed and implemented new features, increasing usability and improving performance.
+  \item Performed system maintenance and troubleshooting.
+  \item Migrated core systems to Kubernetes and updated CI/CD pipelines, improving scalability, automation, and deployment efficiency.
+\end{itemize}
+\smallskip
+
+\cvevent{Research Programmer}{Aarhus University · Aarhus, Denmark}{Jul\dash Sep 2024}{}
+\begin{itemize}
+  \item Worked on an interactive tutorial for the Iris program logic, written in the Rocq (Coq) proof assistant: \href{https://github.com/logsem/iris-tutorial}{logsem/iris-tutorial}.
+\end{itemize}
 
 \cvsection{Education}
 
@@ -140,18 +175,6 @@
   {Maxime Legoupil, \me{Mathias Pedersen}, Lars Birkedal, Sam Lindley, Jean Pichon-Pharabod}
   {\textit{Proc.\ ACM Program.\ Lang.}\ 10, PLDI, pp.\ 604\textendash628 (June 2026) · \href{https://doi.org/10.1145/3808271}{DOI}}
 
-\cvsection{Research Experience}
-
-\cvevent{PhD Student}{PLS group, Aarhus University}{Sep 2025\dash Present}{}
-\begin{itemize}
-  \item \textbf{RichWasm} (with Amal Ahmed's group): proved compatibility lemmas for the logical relation used to verify compilation from RichWasm to WebAssembly, uncovering several compiler bugs.
-  \item \textbf{Iris-WasmFX}: contributed to the design of the program logic, developed a case study on generators, and co-wrote the paper.
-\end{itemize}
-\smallskip
-
-\cvevent{Research Programmer}{Aarhus University}{Jul\dash Sep 2024}
-  {Co-developed an interactive tutorial for the Iris program logic in Rocq (\href{https://github.com/logsem/iris-tutorial}{logsem/iris-tutorial}).}
-
 \cvsection{Teaching}
 
 \cvevent{Head TA, Introduction to Programming}{Aarhus University · Lecturer: Magnus Madsen}{Autumn 2026}
@@ -159,8 +182,26 @@
 
 \cvevent{TA, Language-Based Security}{Aarhus University · Lecturer: Aslan Askarov}{Spring 2026}{}
 
+\cvsection{Projects}
+
+\cvevent{Master's Thesis: Verifying the Michael-Scott Queue}{Aarhus University · \href{https://github.com/MatteP1/thesis}{MatteP1/thesis}}{Jan\dash Jun 2024}
+  {Gives formal specifications for concurrent queue data structures, and uses the Iris program logic to prove that both the blocking and the non-blocking Michael-Scott queue algorithms satisfy them.}
+
+\cvevent{Solo: A Differential Privacy Framework}{Group project, Aarhus University · \href{https://github.com/wine99/solo}{wine99/solo}}{May 2023}
+  {Differential privacy mathematically protects the privacy of individuals in a dataset when statistical analysis is performed on it. Solo supports it through Haskell's type system: the privacy parameters ($\varepsilon$ and $\delta$) are tracked by the types, so programs that use more privacy than available do not type-check.}
+
+\cvevent{Confluence of SKI}{Aarhus University · \href{https://gitfront.io/r/MathiasP/e4nPxo49xFLX/confluence-of-SKI}{confluence-of-SKI}}{Dec 2022}
+  {A formal proof, in the Rocq (Coq) proof assistant, that the SKI combinator calculus is confluent.}
+
+\cvevent{Bachelor's Project: Relational Reasoning}{Aarhus University · \href{https://github.com/MatteP1/Relational-Reasoning}{MatteP1/Relational-Reasoning}}{Sep 2021\dash Jan 2022}
+  {Investigates contextual equivalence, a notion of program equivalence, and how to use logical relations to prove contextual equivalences, for System F, an extension of the simply typed lambda calculus.}
+
+\cvevent{Game of Life in Hand-Written WebAssembly}{\href{https://mattep1.github.io/game-of-life/}{mattep1.github.io/game-of-life}}{2025}
+  {Conway's Game of Life with the simulation written directly in the WebAssembly Text Format; JavaScript only draws the board and calls the exported Wasm functions.}
+
 %% =============================== RIGHT COLUMN ===============================
 \switchcolumn
+\global\sidebartrue
 
 \cvsection{Research Interests}
 
@@ -173,31 +214,29 @@
 \cvtag{Logical Relations}
 \cvtag{Proof Assistants}\par}
 
-\cvsection{Schools \& Workshops}
+\cvsection{Master's Courses}
 
-\cvline{Marktoberdorf Summer School}{Aug 2026}
-\cvline{Iris Workshop}{Jun 2026}
+{\rightskip=0pt plus 1fil\parfillskip=0pt plus 1fil
+\cvtopic{Formal Software Verification}
+\cvtopic{Program Logics}
+\cvtopic{Logical Relations}
+\cvtopic{Program Analysis}
+\cvtopic{Algorithmic Model Checking}
+\cvtopic{Language-Based Security}
+\cvtopic{Systems Security}
+\cvtopic{Cryptology}
+\cvtopic{Functional Programming}
+\cvtopic{Computational Geometry}\par}
 
 \cvsection{PhD Courses}
 
 \cvline{Category Theory {\color{Faint}(10 ECTS)}}{Spring 2026}
 \cvline{Proof Automation {\color{Faint}(2.5 ECTS)}}{Fall 2025}
 
-\cvsection{Industry Experience}
+\cvsection{Schools \& Workshops}
 
-\cvevent{Software Developer}{\href{https://systematic.com/int/industries/library-learning/}{Systematic}, Aarhus}{Nov 2024\dash Aug 2025}
-  {Developed \textit{Cicero}, a library-management system: new features, and migration to Kubernetes with updated CI/CD pipelines.}
-
-\cvsection{Selected Projects}
-
-\cvevent{Solo: Differential Privacy in Haskell}{}{2023}
-  {Privacy budgets tracked in Haskell's type system (\href{https://github.com/wine99/solo}{wine99/solo}).}
-
-\cvevent{Confluence of SKI}{}{2022}
-  {Mechanised proof in Rocq that the SKI calculus is confluent.}
-
-\cvevent{Game of Life in hand-written Wasm}{}{2025}
-  {Playable at \href{https://mattep1.github.io/game-of-life/}{mattep1.github.io/game-of-life}.}
+\cvline{Marktoberdorf Summer School}{Aug 2026}
+\cvline{Iris Workshop}{Jun 2026}
 
 \cvsection{Languages}
 
@@ -205,13 +244,13 @@
 \cvskill{Danish}{5}
 \cvskill{English}{5}
 \cvskill{German}{3}
-\cvskill{Japanese}{2.5}
-\par}
+\cvskill{Japanese}{2.5}\par
+}
 
 \cvsection{About Me}
 
 {\small\color{body}
-Learning is my passion. I spend a great part of my spare time learning new skills and improving my existing abilities, particularly in Mathematics and Computer Science and the interplay between them. I also enjoy language learning and sports; I am particularly fond of learning Japanese and going bouldering.\par}
+Learning is my passion. I spend a great part of my spare time learning new skills and improving my existing abilities. I am particularly keen on Mathematics and Computer Science, and the interplay between them. I also enjoy less theoretical topics such as language learning and sports. I am particularly fond of learning Japanese and going bouldering, but I also enjoy most other sports.\par}
 
 \end{paracol}
 \end{document}

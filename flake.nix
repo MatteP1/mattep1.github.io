@@ -12,7 +12,7 @@
 
       # TeX Live with exactly what _cv/cv.tex needs.
       texFor = pkgs: pkgs.texliveBasic.withPackages (ps: with ps; [
-        latexmk luatexbase fontspec
+        latexmk luatexbase fontspec needspace
         # altacv.cls dependencies
         extsizes xmpincl accsupp fontawesome5 koma-script xstring iftex everyshi
         ragged2e enumitem dashrule ifmtarg changepage tcolorbox tikzfill pgf environ
