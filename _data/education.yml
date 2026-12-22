@@ -1,0 +1,16 @@
+# Education, newest first. Same fields as experience.yml.
+
+- date: 2025 – Present
+  title: Ph.D. in Computer Science
+  org: Aarhus University
+  note: "Advisor: Lars Birkedal."
+
+- date: 2022 – 2024
+  title: M.Sc. in Computer Science
+  org: Aarhus University
+  note: "Thesis: [*Verification of the Blocking and Non-Blocking Michael-Scott Queue Algorithms*](https://github.com/MatteP1/thesis). Advisor: Amin Timany."
+
+- date: 2018 – 2022
+  title: B.Sc. in Computer Science
+  org: Aarhus University
+  note: "Project: [*Relational Reasoning*](https://github.com/MatteP1/Relational-Reasoning). Advisor: Amin Timany."

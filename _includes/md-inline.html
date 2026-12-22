@@ -1,0 +1,2 @@
+{%- comment -%} Render a short Markdown string without wrapping <p> tags. Usage: {% include md-inline.html text=... %} {%- endcomment -%}
+{{- include.text | markdownify | remove: '<p>' | remove: '</p>' | strip -}}

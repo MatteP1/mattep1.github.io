@@ -1,0 +1,25 @@
+# Work experience, newest first.
+# Fields: date, title, org (Markdown), bullets (list, Markdown), note (Markdown, optional)
+# Write date ranges with " – " (en dash with spaces) so they wrap nicely.
+
+- date: Sep 2025 – Present
+  title: PhD Student
+  org: "[PLS group](https://cs.au.dk/research/programming-languages-logic-and-software-security), Aarhus University · Aarhus, Denmark"
+  bullets:
+    - Research on program logics and mechanised semantics for WebAssembly, in Iris and Rocq.
+    - Advised by Lars Birkedal.
+
+- date: Nov 2024 – Aug 2025
+  title: Software Developer
+  org: "[Systematic](https://systematic.com/int/industries/library-learning/) · Aarhus, Denmark"
+  bullets:
+    - Developed *Cicero*, a leading software solution for library management.
+    - Analysed and clarified customer requirements; designed and implemented new features improving usability and performance.
+    - Migrated core systems to Kubernetes and updated CI/CD pipelines for scalability and deployment automation.
+
+- date: Jul – Sep 2024
+  title: Research Programmer
+  org: Aarhus University · Aarhus, Denmark
+  bullets:
+    - Co-developed an interactive tutorial for the Iris program logic, written in the Rocq (Coq) proof assistant.
+    - "[github.com/logsem/iris-tutorial](https://github.com/logsem/iris-tutorial)"

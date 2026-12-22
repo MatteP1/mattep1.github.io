@@ -331,11 +331,8 @@ svg.fill { fill: currentColor; stroke: none; }
   .links { display: flex; gap: 4px 16px; }
   .chip { border: 0; padding: 0; font-size: 9.5pt; color: #333; }
   .chip svg { display: none; }
-  .chip[href*="github.com"]::after { content: ": github.com/MatteP1"; }
-  .chip[href*="linkedin"]::after { content: ": linkedin.com/in/mathiaspedersen1999"; }
+  .chip[data-print]::after { content: ": " attr(data-print); }
   .chip[href^="mailto"] { display: none; }
-  .chip[href*="pure.au.dk"]::after { content: ": pure.au.dk"; }
-  .chip[href*="orcid.org"]::after { content: ": 0009-0004-4742-3868"; }
   .section { grid-template-columns: 1fr; gap: 8px; padding: 14px 0; break-inside: auto; }
   .section__title { position: static; color: var(--accent-text); }
   .prose p:first-child { font-size: inherit; }

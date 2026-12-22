@@ -3,6 +3,11 @@
   var root = document.documentElement;
   root.classList.add('js');
 
+  // Open links to other sites in a new tab (Markdown links can't set this themselves)
+  document.querySelectorAll('a[href^="http"]').forEach(function (a) {
+    if (a.host !== location.host) { a.target = '_blank'; a.rel = 'noopener'; }
+  });
+
   // Theme toggle (remembers choice; otherwise follows the OS)
   var themeBtn = document.getElementById('theme-btn');
   if (themeBtn) themeBtn.addEventListener('click', function () {

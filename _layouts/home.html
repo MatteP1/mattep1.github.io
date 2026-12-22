@@ -1,0 +1,119 @@
+---
+layout: default
+---
+{%- assign profile = site.data.profile -%}
+<main id="top" class="container">
+
+  <!-- ============================== HERO ============================== -->
+  <section class="hero">
+    <div class="hero__text">
+      <p class="eyebrow">{{ profile.role }}</p>
+      <h1 class="hero__name">{{ profile.name }}</h1>
+      <p class="hero__lede">{% include md-inline.html text=page.tagline %}</p>
+      <ul class="meta">
+        <li>{% include icon.html name='building' %}<span>{% include md-inline.html text=profile.affiliation %}</span></li>
+        <li>{% include icon.html name='pin' %}Office {{ profile.office }}</li>
+        <li>{% include icon.html name='email' %}<a href="mailto:{{ profile.email }}">{{ profile.email }}</a></li>
+      </ul>
+      <div class="links">
+        <a class="chip" href="mailto:{{ profile.email }}">{% include icon.html name='email' %}Email</a>
+        {%- for l in profile.links %}
+        <a class="chip" href="{{ l.url }}"{% if l.print %} data-print="{{ l.print }}"{% endif %}>{% include icon.html name=l.icon %}{{ l.label }}</a>
+        {%- endfor %}
+      </div>
+    </div>
+    <figure class="hero__photo">
+      <img src="{{ profile.photo | relative_url }}" alt="Portrait of {{ profile.name }}" width="480" height="480">
+    </figure>
+  </section>
+
+  <!-- ============================== ABOUT (from index.md) ============================== -->
+  <section id="about" class="section">
+    <h2 class="section__title"><span class="num">01</span>About</h2>
+    <div class="section__body prose">
+      {{ content }}
+      {%- if page.interests %}
+      <ul class="tags" aria-label="Research interests">
+        {%- for t in page.interests %}
+        <li>{{ t }}</li>
+        {%- endfor %}
+      </ul>
+      {%- endif %}
+    </div>
+  </section>
+
+  <!-- ============================== PUBLICATIONS (from _data/publications.yml) ============================== -->
+  <section id="publications" class="section">
+    <h2 class="section__title"><span class="num">02</span>Publications</h2>
+    <div class="section__body">
+      {%- for pub in site.data.publications %}
+      <article class="pub" id="{{ pub.id }}">
+        <div class="pub__venue"><span class="badge">{{ pub.venue }}</span><span class="year">{{ pub.year }}</span></div>
+        <div class="pub__main">
+          <h3 class="pub__title">{{ pub.title }}</h3>
+          <p class="pub__authors">
+            {%- for a in pub.authors -%}
+              {%- if a == profile.name -%}<span class="me">{{ a }}</span>{%- else -%}{{ a }}{%- endif -%}
+              {%- unless forloop.last %}, {% endunless -%}
+            {%- endfor -%}
+          </p>
+          {%- if pub.where %}
+          <p class="pub__where">{% include md-inline.html text=pub.where %}</p>
+          {%- endif %}
+          <div class="pub__actions">
+            {%- for l in pub.links %}
+            <a class="btn" href="{{ l.url }}">{{ l.label }}</a>
+            {%- endfor %}
+            {%- if pub.abstract %}
+            <button class="btn" type="button" aria-expanded="false" aria-controls="{{ pub.id }}-abstract">Abstract</button>
+            <div class="pub__panel" id="{{ pub.id }}-abstract" hidden>{{ pub.abstract | markdownify }}</div>
+            {%- endif %}
+            {%- if pub.bibtex %}
+            <button class="btn" type="button" aria-expanded="false" aria-controls="{{ pub.id }}-bibtex">BibTeX</button>
+            <div class="pub__panel" id="{{ pub.id }}-bibtex" hidden><pre><code>{{ pub.bibtex | strip | xml_escape }}</code></pre></div>
+            {%- endif %}
+          </div>
+        </div>
+      </article>
+      {%- endfor %}
+    </div>
+  </section>
+
+  <!-- ============================== EXPERIENCE / TEACHING / EDUCATION ============================== -->
+  <section id="experience" class="section">
+    <h2 class="section__title"><span class="num">03</span>Experience</h2>
+    <div class="section__body">{% include timeline.html items=site.data.experience %}</div>
+  </section>
+
+  <section id="teaching" class="section">
+    <h2 class="section__title"><span class="num">04</span>Teaching</h2>
+    <div class="section__body">{% include timeline.html items=site.data.teaching %}</div>
+  </section>
+
+  <section id="education" class="section">
+    <h2 class="section__title"><span class="num">05</span>Education</h2>
+    <div class="section__body">{% include timeline.html items=site.data.education %}</div>
+  </section>
+
+  <!-- ============================== PROJECTS (from _data/projects.yml) ============================== -->
+  <section id="projects" class="section">
+    <h2 class="section__title"><span class="num">06</span>Projects</h2>
+    <div class="section__body">
+      <div class="cards">
+        {%- for p in site.data.projects %}
+        {%- assign href = p.url -%}
+        {%- unless href contains '://' -%}{%- assign href = p.url | relative_url -%}{%- endunless %}
+        <a class="card{% if p.playable %} card--play{% endif %}" href="{{ href }}">
+          <div class="card__top"><span class="card__kind">{{ p.kind }}</span><span class="card__date">{{ p.year }}</span></div>
+          <h4 class="card__title">{{ p.title }}</h4>
+          <p class="card__desc">{% include md-inline.html text=p.description %}</p>
+          {%- if p.tags %}
+          <p class="card__stack">{{ p.tags | join: ' · ' }}</p>
+          {%- endif %}
+        </a>
+        {%- endfor %}
+      </div>
+    </div>
+  </section>
+
+</main>

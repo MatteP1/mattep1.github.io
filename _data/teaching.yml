@@ -1,0 +1,11 @@
+# Teaching, newest first. Same fields as experience.yml.
+
+- date: Autumn 2026
+  title: Head Teaching Assistant, Introduction to Programming
+  org: "Aarhus University · Lecturer: Magnus Madsen"
+  bullets:
+    - Created interactive, gamified activities based on the course material.
+
+- date: Spring 2026
+  title: Teaching Assistant, Language-Based Security
+  org: "Aarhus University · Lecturer: Aslan Askarov"

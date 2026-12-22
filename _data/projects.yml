@@ -1,0 +1,46 @@
+# Project cards.
+# Fields: title, kind (small label), year, url, description (Markdown), tags (list)
+# Set `playable: true` for things hosted on this site (gets a small animated icon).
+
+- title: Iris Tutorial
+  kind: Tutorial
+  year: 2024
+  url: https://github.com/logsem/iris-tutorial
+  description: An interactive, hands-on introduction to the Iris separation-logic framework, written as a sequence of Rocq exercises.
+  tags: [Rocq, Iris]
+
+- title: Verifying the Michael-Scott Queue
+  kind: M.Sc. thesis
+  year: 2024
+  url: https://github.com/MatteP1/thesis
+  description: Formal specifications for concurrent queues, and Iris proofs that both the blocking and non-blocking Michael-Scott queue algorithms meet them.
+  tags: [Rocq, Iris, Concurrency]
+
+- title: "Solo: Differential Privacy in Haskell"
+  kind: Group project
+  year: 2023
+  url: https://github.com/wine99/solo
+  description: A differential-privacy framework where the privacy parameters (ε, δ) are tracked in Haskell's type system, so programs that overspend privacy do not type-check.
+  tags: [Haskell, Type-level programming]
+
+- title: Confluence of SKI
+  kind: Formalisation
+  year: 2022
+  url: https://gitfront.io/r/MathiasP/e4nPxo49xFLX/confluence-of-SKI
+  description: A mechanised proof that the SKI combinator calculus is confluent.
+  tags: [Rocq]
+
+- title: Relational Reasoning
+  kind: B.Sc. project
+  year: 2021
+  url: https://github.com/MatteP1/Relational-Reasoning
+  description: Contextual equivalence for System F, and how to prove it with a logical-relations model.
+  tags: [System F, Logical relations]
+
+- title: Game of Life in hand-written Wasm
+  kind: Playable
+  year: 2025
+  url: /game-of-life/
+  playable: true
+  description: Conway's Game of Life with the simulation written directly in the WebAssembly Text Format. Try it in the browser.
+  tags: [WebAssembly (WAT), JavaScript]

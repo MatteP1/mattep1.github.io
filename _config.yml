@@ -1,0 +1,19 @@
+# Site settings for Jekyll (GitHub Pages builds the site from this automatically).
+# Content lives in index.md and _data/*.yml; you rarely need to change this file.
+
+title: Mathias Pedersen
+description: >-
+  PhD student in Computer Science at Aarhus University, working on program logics,
+  separation logic and the formal verification of WebAssembly.
+url: https://mattep1.github.io
+baseurl: ""
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+
+exclude:
+  - README.md
+  - TODO.md
+  - game-of-life/gol/README.md

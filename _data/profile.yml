@@ -1,0 +1,29 @@
+# Basic info shown at the top of the homepage and in the footer.
+# Text fields may use Markdown, e.g. [link text](https://...).
+
+name: Mathias Pedersen
+role: PhD Student · Computer Science
+photo: /assets/img/profile.jpg
+email: mp@cs.au.dk
+office: Turing-229
+affiliation: "[PLS group](https://cs.au.dk/research/programming-languages-logic-and-software-security), Department of Computer Science, Aarhus University"
+
+# Buttons under the intro. Email is added automatically from `email` above.
+# icon: one of github, linkedin, pure, orcid, scholar, dblp, link
+links:
+  - label: GitHub
+    url: https://github.com/MatteP1
+    icon: github
+    print: github.com/MatteP1
+  - label: LinkedIn
+    url: https://dk.linkedin.com/in/mathiaspedersen1999
+    icon: linkedin
+    print: linkedin.com/in/mathiaspedersen1999
+  - label: AU Pure
+    url: https://pure.au.dk/portal/da/persons/mp%40cs.au.dk/
+    icon: pure
+    print: pure.au.dk                 # what the printed CV shows instead of the button
+  - label: ORCID
+    url: https://orcid.org/0009-0004-4742-3868
+    icon: orcid
+    print: 0009-0004-4742-3868
