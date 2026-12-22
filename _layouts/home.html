@@ -105,7 +105,7 @@ layout: default
         {%- unless href contains '://' -%}{%- assign href = p.url | relative_url -%}{%- endunless %}
         <a class="card{% if p.playable %} card--play{% endif %}" href="{{ href }}">
           <div class="card__top"><span class="card__kind">{{ p.kind }}</span><span class="card__date">{{ p.year }}</span></div>
-          <h4 class="card__title">{{ p.title }}</h4>
+          <h3 class="card__title">{{ p.title }}</h3>
           <p class="card__desc">{% include md-inline.html text=p.description %}</p>
           {%- if p.tags %}
           <p class="card__stack">{{ p.tags | join: ' · ' }}</p>

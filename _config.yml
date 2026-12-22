@@ -19,3 +19,5 @@ exclude:
   - game-of-life/gol/README.md
   - flake.nix
   - flake.lock
+  - game-of-life/gol/index.html
+  - result
