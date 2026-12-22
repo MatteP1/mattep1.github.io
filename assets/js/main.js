@@ -5,7 +5,7 @@
 
   // Theme toggle (remembers choice; otherwise follows the OS)
   var themeBtn = document.getElementById('theme-btn');
-  themeBtn.addEventListener('click', function () {
+  if (themeBtn) themeBtn.addEventListener('click', function () {
     var current = root.dataset.theme ||
       (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     var next = current === 'dark' ? 'light' : 'dark';
@@ -14,7 +14,8 @@
   });
 
   // "Save as PDF": the print stylesheet turns the page into a CV
-  document.getElementById('print-btn').addEventListener('click', function () { window.print(); });
+  var printBtn = document.getElementById('print-btn');
+  if (printBtn) printBtn.addEventListener('click', function () { window.print(); });
 
   // Abstract / BibTeX toggles
   document.querySelectorAll('.pub__actions button[aria-controls]').forEach(function (btn) {

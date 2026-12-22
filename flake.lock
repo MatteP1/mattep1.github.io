@@ -1,0 +1,44 @@
+{
+  "nodes": {
+    "game-of-life-wasm": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1757417870,
+        "narHash": "sha256-wWhaa+U4VId9k04RZbTwy30S88TrNpLtH/xQ/QbwjuU=",
+        "owner": "MatteP1",
+        "repo": "game-of-life-wasm",
+        "rev": "bbb904e9e96f70c8ffd1f7a2400c8d5056dc3603",
+        "type": "github"
+      },
+      "original": {
+        "owner": "MatteP1",
+        "repo": "game-of-life-wasm",
+        "type": "github"
+      }
+    },
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1797460341,
+        "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "root": {
+      "inputs": {
+        "game-of-life-wasm": "game-of-life-wasm",
+        "nixpkgs": "nixpkgs"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}
